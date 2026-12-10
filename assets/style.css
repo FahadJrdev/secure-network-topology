@@ -671,4 +671,26 @@ figure.fig { margin-left: 0; margin-right: 0; }
 .chip-src.thesis { background: linear-gradient(90deg, #0F766E, #14B8A6); }
 .chip-src.uni { background: linear-gradient(90deg, #1954A6, #3B82F6); }
 .chip-src:hover { filter: brightness(1.1); color: #fff; }
-.src-strip .note { flex-basis: 100%; font-size: var(--fs-sm); color: var(--text-dim); margin-top: .35rem; }
+.src-strip .disclaimer { flex-basis: 100%; font-size: var(--fs-sm); color: var(--text-dim); margin-top: .35rem; }
+
+/* ---------- colourful download cards ---------- */
+.dl { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 var(--sp-6); }
+.dl a.dl-card {
+  display: flex; flex-direction: column; gap: .3rem; text-decoration: none; color: #fff;
+  border: 0; border-radius: var(--radius); padding: var(--sp-5); box-shadow: var(--shadow-lg);
+  transition: transform .15s ease, filter .15s ease;
+}
+.dl a.dl-card:hover { transform: translateY(-2px); filter: brightness(1.08); color: #fff; }
+.dl-card.pdf  { background: linear-gradient(135deg, #991B1B 0%, #DC2626 55%, #F97316 100%); }
+.dl-card.docx { background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #38BDF8 100%); }
+.dl-card.gh   { background: linear-gradient(135deg, #111827 0%, #374151 55%, #6D28D9 100%); }
+.dl-card .ico {
+  align-self: flex-start; font-family: var(--mono); font-size: var(--fs-xs); font-weight: 700;
+  letter-spacing: .08em; background: rgba(255,255,255,.2); padding: .2rem .55rem; border-radius: 6px;
+}
+.dl-card .k { font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; color: #fff; text-transform: none; letter-spacing: 0; }
+.dl-card .v { font-size: var(--fs-sm); color: rgba(255,255,255,.88); }
+.chip-src.pdf  { background: linear-gradient(90deg, #DC2626, #F97316); }
+.chip-src.docx { background: linear-gradient(90deg, #2563EB, #38BDF8); }
+.chip-src.gh   { background: linear-gradient(90deg, #111827, #6D28D9); }
+.src-strip .break { flex-basis: 100%; height: 0; }

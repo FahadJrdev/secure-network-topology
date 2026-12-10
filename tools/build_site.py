@@ -52,7 +52,12 @@ FOOT = """
         <span class="lbl">Real data from</span>
         <a class="chip-src thesis" href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">📄 Magnusson thesis, KTH 2013 (PDF)</a>
         <a class="chip-src uni" href="https://www.kth.se/en">🏛 KTH Royal Institute of Technology</a>
-        <span class="note">The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        <span class="break"></span>
+        <span class="lbl">Get the project</span>
+        <a class="chip-src pdf" href="downloads/Nordic-Green-Energy-Network-Security-Project.pdf">⬇ PDF</a>
+        <a class="chip-src docx" href="downloads/Nordic-Green-Energy-Network-Security-Project.docx">⬇ Word (.docx)</a>
+        <a class="chip-src gh" href="https://github.com/FahadJrdev/secure-network-topology">GitHub repository</a>
+        <span class="disclaimer">The diagrams, analysis and redesign are this project's own work. This is a desk study of a
         2013 document; it says nothing about the company's network today.</span>
       </div>
       <nav data-pagenav></nav>
@@ -66,9 +71,12 @@ FOOT = """
 
 DOWNLOADS = """
 <div class="dl">
-  <a href="downloads/Nordic-Green-Energy-Network-Security-Project.pdf"><span class="k">PDF</span><span class="v">Full report, 22 pages</span></a>
-  <a href="downloads/Nordic-Green-Energy-Network-Security-Project.docx"><span class="k">Word (.docx)</span><span class="v">Editable report</span></a>
-  <a href="https://github.com/FahadJrdev/secure-network-topology"><span class="k">Source</span><span class="v">Report Markdown, diagrams, Python analysis</span></a>
+  <a class="dl-card pdf" href="downloads/Nordic-Green-Energy-Network-Security-Project.pdf">
+    <span class="ico">PDF</span><span class="k">Download the PDF</span><span class="v">Full report, 22 pages</span></a>
+  <a class="dl-card docx" href="downloads/Nordic-Green-Energy-Network-Security-Project.docx">
+    <span class="ico">DOCX</span><span class="k">Download the Word file</span><span class="v">Editable report</span></a>
+  <a class="dl-card gh" href="https://github.com/FahadJrdev/secure-network-topology">
+    <span class="ico">GitHub</span><span class="k">View on GitHub</span><span class="v">Source, diagrams, Python analysis</span></a>
 </div>
 """
 
@@ -175,7 +183,7 @@ def plain(label, body):
 
 def md_to_html(md):
     out = pypandoc.convert_text(md, "html5", format="markdown", extra_args=["--wrap=none"])
-    out = re.sub(r"<table>", '<div class="tw"><table>', out)
+    out = re.sub(r"<table\b([^>]*)>", r'<div class="tw"><table\1>', out)
     out = re.sub(r"</table>", "</table></div>", out)
     out = re.sub(r"<figure>", '<figure class="fig">', out)
     out = re.sub(r'src="\.\./figures/([\w-]+)\.png"', r'src="figures/\1.svg"', out)
@@ -198,9 +206,14 @@ def split_chapters(md):
     return chapters
 
 
+NEW_TAB = re.compile(r'<a ((?:(?!target=)[^>])*?href="(?:https?://|downloads/)[^"]+"(?:(?!target=)[^>])*)>')
+
+
 def write(name, title, desc, inner):
+    inner = NEW_TAB.sub(r'<a \1 target="_blank" rel="noopener">', inner)
     page = name.replace(".html", "")
-    (ROOT / name).write_text(HEAD.format(title=html.escape(title), desc=html.escape(desc), page=page) + inner + FOOT, encoding="utf-8")
+    foot = NEW_TAB.sub(r'<a \1 target="_blank" rel="noopener">', FOOT)
+    (ROOT / name).write_text(HEAD.format(title=html.escape(title), desc=html.escape(desc), page=page) + inner + foot, encoding="utf-8")
 
 
 def chapter_page(slug, eyebrow, title, blurb, md):
@@ -233,7 +246,7 @@ def index_page(intro_md):
         <strong>KTH Royal Institute of Technology</strong> thesis from 2013. It finds what was weak, models
         how it could be attacked, designs a secure replacement, and measures the difference.
       </p>
-{SOURCES}
+{SOURCES}{DOWNLOADS}
       <figure class="fig">
         <img src="figures/fig-proposed.svg" alt="Proposed secure topology of the Nordic Green Energy office">
         <figcaption><span class="fig-n">The redesign</span>Firewall with automatic 4G failover, two core
@@ -264,8 +277,6 @@ def index_page(intro_md):
         <div class="card stat"><span class="k">Whole-office single points of failure</span><span class="v">2 → 1 → 0</span></div>
       </div>
 
-      <h2>Download the report</h2>
-      {DOWNLOADS}
 
       <h2>The project in one paragraph</h2>
       <div class="chapter">{abstract(SRC.read_text(encoding="utf-8"))}</div>
