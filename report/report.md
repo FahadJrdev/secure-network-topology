@@ -1,7 +1,7 @@
 ---
 title: "Securing a Real Small-Business Network"
 subtitle: "Topology analysis and secure redesign of the Nordic Green Energy office network"
-author: "Niloy Shil — Cyber Networking course project"
+author: "Ishan — Cyber Networking course project"
 date: "December 2026"
 abstract: |
   This project takes a real company network that is documented in a public university thesis and studies it from a security point of view. The source is Maria Magnusson's bachelor's thesis *LAN and WLAN planning, deployment, and evaluation* (KTH Royal Institute of Technology, 2013), written with Switch Nordic Green AB (Nordic Green Energy), a Stockholm energy retailer with about 40 employees. The thesis records the office network after the company moved in December 2012: one Internet provider with a 4G backup router, a single gateway, two HP ProCurve switches, four Meru AP301 access points running WPA/TKIP, an open guest Wi-Fi network, a VoIP softphone without traffic prioritisation, and one flat subnet.
