@@ -17,9 +17,15 @@ Most course projects in networking design an imaginary company. That makes it ea
 
 ## The source
 
-The network is documented in a public bachelor's thesis:
+The network is documented in a public bachelor's thesis. All real data about the company in this project comes from it.
 
-> M. Magnusson, *LAN and WLAN planning, deployment, and evaluation*, B.Sc. thesis in Communication Systems, KTH Royal Institute of Technology, Stockholm, 14 February 2013. Examiner: Prof. Gerald Q. Maguire Jr. Industrial supervisor: Majid Jam, Switch Nordic Green AB. Report TRITA-ICT-EX-2013:27. Full text: DiVA, diva2:605737.
+::: {custom-style="Source Box"}
+**Primary data source.** M. Magnusson, *LAN and WLAN planning, deployment, and evaluation*, B.Sc. thesis in Communication Systems, KTH Royal Institute of Technology, Stockholm, 14 February 2013. Examiner: Prof. Gerald Q. Maguire Jr. Industrial supervisor: Majid Jam, Switch Nordic Green AB. Report TRITA-ICT-EX-2013:27. Full text (open access, DiVA archive): <https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf>
+:::
+
+::: {custom-style="University Box"}
+**University.** KTH Royal Institute of Technology, Stockholm, Sweden: <https://www.kth.se/en>. The thesis was written at the School of Information and Communication Technology, which became part of today's School of Electrical Engineering and Computer Science.
+:::
 
 The thesis was written inside the company and published openly by the university, which is what makes it usable here. Every fact about the company in this report is taken from it and cited by page. Where the thesis is silent (for example, exactly which switch port each access point uses), this report says **ASSUMED** and explains the choice.
 

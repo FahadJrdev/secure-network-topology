@@ -40,6 +40,7 @@ if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}ca
         lesson that scales down is simple: <strong>never let one box be the only way through</strong>.</p>
       </section>
 
+
       <div class="chapter">
 <h2 id="topology-vocabulary">Topology vocabulary</h2>
 <p>A <strong>physical topology</strong> is how devices are cabled; a <strong>logical topology</strong> is how traffic actually flows (which subnets and VLANs exist, and where routing and filtering happen). Office networks are almost always an <strong>extended star</strong> physically: endpoints connect to access switches, which connect to a central switch or router. Security is mostly a property of the logical topology: two PCs on the same switch can be in completely separate security zones if they are in different VLANs and a firewall sits between those VLANs.</p>
@@ -57,13 +58,13 @@ if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}ca
 
       </div>
 
-      <p class="src-note">
-        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
-        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
-        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
-        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
-        2013 document; it says nothing about the company's network today.
-      </p>
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">📄 Magnusson thesis, KTH 2013 (PDF)</a>
+        <a class="chip-src uni" href="https://www.kth.se/en">🏛 KTH Royal Institute of Technology</a>
+        <span class="note">The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.</span>
+      </div>
       <nav data-pagenav></nav>
     </div>
   </main>

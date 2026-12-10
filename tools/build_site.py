@@ -48,13 +48,13 @@ if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}}c
 """
 
 FOOT = """
-      <p class="src-note">
-        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
-        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
-        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
-        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
-        2013 document; it says nothing about the company's network today.
-      </p>
+      <div class="src-strip">
+        <span class="lbl">Real data from</span>
+        <a class="chip-src thesis" href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">📄 Magnusson thesis, KTH 2013 (PDF)</a>
+        <a class="chip-src uni" href="https://www.kth.se/en">🏛 KTH Royal Institute of Technology</a>
+        <span class="note">The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.</span>
+      </div>
       <nav data-pagenav></nav>
     </div>
   </main>
@@ -70,6 +70,25 @@ DOWNLOADS = """
   <a href="downloads/Nordic-Green-Energy-Network-Security-Project.docx"><span class="k">Word (.docx)</span><span class="v">Editable report</span></a>
   <a href="https://github.com/FahadJrdev/secure-network-topology"><span class="k">Source</span><span class="v">Report Markdown, diagrams, Python analysis</span></a>
 </div>
+"""
+
+SOURCES = """
+      <div class="sources">
+        <div class="src-card thesis">
+          <span class="k">Where the real data comes from</span>
+          <span class="t">LAN and WLAN planning, deployment, and evaluation</span>
+          <span class="d">Bachelor's thesis by Maria Magnusson, written with Switch Nordic Green AB
+          (Nordic Green Energy). KTH, February 2013, TRITA-ICT-EX-2013:27. Open access in the DiVA archive.</span>
+          <a class="go" href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">Read the thesis (PDF) →</a>
+        </div>
+        <div class="src-card uni">
+          <span class="k">University</span>
+          <span class="t">KTH Royal Institute of Technology</span>
+          <span class="d">Stockholm, Sweden. The thesis was examined by Prof. Gerald Q. Maguire Jr. at the School of
+          Information and Communication Technology, now part of the School of Electrical Engineering and Computer Science.</span>
+          <a class="go" href="https://www.kth.se/en">Visit kth.se →</a>
+        </div>
+      </div>
 """
 
 CHAPTERS = {
@@ -189,6 +208,7 @@ def chapter_page(slug, eyebrow, title, blurb, md):
       <p class="eyebrow">{eyebrow}</p>
       <h1>{title}</h1>
 {plain("In plain words", blurb)}
+{SOURCES if slug == "company" else ""}
       <div class="chapter">
 {md_to_html(md)}
       </div>
@@ -213,7 +233,7 @@ def index_page(intro_md):
         <strong>KTH Royal Institute of Technology</strong> thesis from 2013. It finds what was weak, models
         how it could be attacked, designs a secure replacement, and measures the difference.
       </p>
-
+{SOURCES}
       <figure class="fig">
         <img src="figures/fig-proposed.svg" alt="Proposed secure topology of the Nordic Green Energy office">
         <figcaption><span class="fig-n">The redesign</span>Firewall with automatic 4G failover, two core
@@ -276,6 +296,8 @@ def report_page(chapters):
       <p class="lede">The full report is available as PDF and Word. Its chapters are also the pages of this
       site, rendered from the same source file, so what you read here is word for word what you submit.</p>
       {DOWNLOADS}
+      <h2>Sources</h2>
+{SOURCES}
 {plain("In plain words: how the report is organised", '''
         <p>The report follows the order a security assessment follows in practice: understand the
         environment, find the weaknesses, model the threats, design the fix, plan the rollout, then prove the

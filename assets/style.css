@@ -630,3 +630,45 @@ figure.fig { margin-left: 0; margin-right: 0; }
 .dl .k { font-family: var(--mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 600; }
 .dl .v { font-size: var(--fs-ms); color: var(--text-dim); }
 .src-note { font-size: var(--fs-sm); color: var(--text-dim); border-top: 1px solid var(--border); margin-top: var(--sp-7); padding-top: var(--sp-4); }
+
+/* ---------- data-source cards ---------- */
+.sources { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: 0 0 var(--sp-6); }
+.src-card {
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  padding: var(--sp-5); color: #fff; box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; gap: .45rem;
+}
+.src-card::after {
+  content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px;
+  border-radius: 50%; background: rgba(255,255,255,.12);
+}
+.src-card.thesis { background: linear-gradient(135deg, #065F46 0%, #0F766E 45%, #14B8A6 100%); }
+.src-card.uni    { background: linear-gradient(135deg, #1E3A8A 0%, #1954A6 50%, #3B82F6 100%); }
+.src-card .k { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.src-card .t { font-family: var(--serif); font-size: var(--fs-lg); font-weight: 600; line-height: 1.3; }
+.src-card .d { font-size: var(--fs-sm); line-height: 1.55; opacity: .92; }
+.src-card a.go {
+  align-self: flex-start; margin-top: .35rem; color: #0B1324; background: #fff;
+  font-weight: 600; font-size: var(--fs-sm); text-decoration: none;
+  padding: .4rem .85rem; border-radius: 999px; position: relative; z-index: 1;
+}
+.src-card a.go:hover { background: #FDE68A; }
+
+/* the same boxes inside report chapters (pandoc custom-style divs) */
+[data-custom-style="Source Box"], [data-custom-style="University Box"] {
+  border-radius: var(--radius-sm); padding: var(--sp-4) var(--sp-5); margin: 0 0 var(--sp-4);
+  border-left: 5px solid; font-size: var(--fs-ms);
+}
+[data-custom-style="Source Box"] { background: #E7F6EE; border-color: #0F766E; color: #064E3B; }
+[data-custom-style="University Box"] { background: #E8EEFB; border-color: #1954A6; color: #1E3A8A; }
+[data-custom-style] a { color: inherit; font-weight: 600; word-break: break-all; }
+[data-custom-style] p:last-child { margin-bottom: 0; }
+
+/* footer source strip */
+.src-strip { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-7); padding-top: var(--sp-4); border-top: 1px solid var(--border); align-items: center; }
+.src-strip .lbl { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); margin-right: .25rem; }
+.chip-src { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .75rem; border-radius: 999px; font-size: var(--fs-sm); font-weight: 600; text-decoration: none; color: #fff; }
+.chip-src.thesis { background: linear-gradient(90deg, #0F766E, #14B8A6); }
+.chip-src.uni { background: linear-gradient(90deg, #1954A6, #3B82F6); }
+.chip-src:hover { filter: brightness(1.1); color: #fff; }
+.src-strip .note { flex-basis: 100%; font-size: var(--fs-sm); color: var(--text-dim); margin-top: .35rem; }

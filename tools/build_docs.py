@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pypandoc
 from docx import Document
-from docx.enum.section import WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -60,6 +60,31 @@ def make_reference():
     if "Image Caption" in [s.name for s in st]:
         st["Image Caption"].font.size = Pt(9.5)
         st["Image Caption"].font.italic = True
+    for name, fill, edge, ink in (
+        ("Source Box", "E7F6EE", "0F766E", RGBColor(0x06, 0x4E, 0x3B)),
+        ("University Box", "E8EEFB", "1954A6", RGBColor(0x1E, 0x3A, 0x8A)),
+    ):
+        box = st.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+        box.base_style = st["Normal"]
+        box.font.size = Pt(10.5)
+        box.font.color.rgb = ink
+        box.paragraph_format.space_before = Pt(6)
+        box.paragraph_format.space_after = Pt(8)
+        pPr = box.element.get_or_add_pPr()
+        bdr = OxmlElement("w:pBdr")
+        bdr.append(border("left", sz="36", color=edge))
+        for side in ("top", "bottom", "right"):
+            bdr.append(border(side, sz="4", color=fill))
+        pPr.append(bdr)
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear")
+        shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), fill)
+        pPr.append(shd)
+        ind = OxmlElement("w:ind")
+        ind.set(qn("w:left"), "180")
+        ind.set(qn("w:right"), "180")
+        pPr.append(ind)
     sec = doc.sections[0]
     p = sec.footer.paragraphs[0] if sec.footer.paragraphs else sec.footer.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
