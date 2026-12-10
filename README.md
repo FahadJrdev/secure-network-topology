@@ -1,6 +1,6 @@
 # Securing a real small-business network
 
-A cyber networking course project by **Fahad Bin Zahid**. It assesses and redesigns the office network
+A cyber networking course project by **Niloy Shil**. It assesses and redesigns the office network
 of **Nordic Green Energy** (Switch Nordic Green AB, Stockholm, about 40 staff), as documented in a
 public KTH Royal Institute of Technology thesis:
 
