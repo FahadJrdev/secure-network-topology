@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How companies build networks · Nordic Green Energy network project</title>
+<meta name="description" content="How companies build networks: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="background">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">How companies build networks</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">02 · The company</p>
+      <h1>How companies build networks</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>Every office network has two pictures. The <strong>physical</strong> one is the cables: which
+        socket goes to which switch. The <strong>logical</strong> one is who can talk to whom. Almost all
+        security lives in the second picture. Two laptops plugged into the same switch can be completely
+        cut off from each other, or completely open to each other, depending only on configuration.</p>
+        <p>Big companies such as Meta, Google and LinkedIn publish how their data centres are wired, and
+        those designs are impressive, but they solve problems a 40-person office does not have. The useful
+        lesson that scales down is simple: <strong>never let one box be the only way through</strong>.</p>
+      </section>
+
+      <div class="chapter">
+<h2 id="topology-vocabulary">Topology vocabulary</h2>
+<p>A <strong>physical topology</strong> is how devices are cabled; a <strong>logical topology</strong> is how traffic actually flows (which subnets and VLANs exist, and where routing and filtering happen). Office networks are almost always an <strong>extended star</strong> physically: endpoints connect to access switches, which connect to a central switch or router. Security is mostly a property of the logical topology: two PCs on the same switch can be in completely separate security zones if they are in different VLANs and a firewall sits between those VLANs.</p>
+<h2 id="the-hierarchical-model-and-its-small-office-form">The hierarchical model and its small-office form</h2>
+<p>Cisco’s campus design guidance describes three layers: <strong>access</strong> (where users connect), <strong>distribution</strong> (aggregation and policy) and <strong>core</strong> (fast transport between distribution blocks) [2], [3]. A 40-person office does not need three physical layers. The standard small-site form is a <strong>collapsed core</strong>: the core and distribution roles are merged into one pair of switches, and access ports hang directly off them or off small edge switches. This is the form used for the redesign in <a href="redesign.html">Chapter 6</a>.</p>
+<h2 id="what-very-large-companies-do-and-why-it-does-not-apply-here">What very large companies do, and why it does not apply here</h2>
+<p>At the other end of the scale, published designs from Meta [4], Google [5] and LinkedIn [6] replace the hierarchy with <strong>leaf-spine (Clos) fabrics</strong>: many identical switches connected so that any server can reach any other through several equal paths. These designs solve problems of thousands of racks and petabits of east-west traffic. Their lessons that <em>do</em> carry down to a small office are general ones: avoid single points of failure, prefer many simple identical parts over one large special one, and automate configuration. Microsoft’s <strong>hub-and-spoke</strong> reference [7] is the cloud equivalent of the office firewall pattern used here: shared security services in one hub, workloads in spokes that can only talk through it.</p>
+<h2 id="security-principles-used-in-this-project">Security principles used in this project</h2>
+<ul>
+<li><strong>Defence in depth</strong>: no single control is trusted to stop an attack.</li>
+<li><strong>Least privilege and segmentation</strong>: each group of devices can reach only what it needs.</li>
+<li><strong>Zero trust for access</strong>: a device is not trusted because it is plugged into the office; users and devices authenticate individually (802.1X).</li>
+<li><strong>Availability is security</strong>: for a customer-service company, an outage during opening hours is an incident.</li>
+</ul>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

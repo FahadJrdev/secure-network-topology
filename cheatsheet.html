@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Nordic Green Energy network project</title>
+<meta name="description" content="One-page summary of the network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cheatsheet">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Cheat sheet</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">12 · The viva</p>
+      <h1>Cheat sheet</h1>
+      <p class="lede">Everything worth remembering, on one page. Print it.</p>
+
+      <h2>The source</h2>
+      <dl class="kv">
+        <dt>Thesis</dt><dd>M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>, KTH, Feb 2013, TRITA-ICT-EX-2013:27</dd>
+        <dt>Company</dt><dd>Switch Nordic Green AB (Nordic Green Energy), electricity retailer, Stockholm, ~40 staff</dd>
+        <dt>Critical function</dt><dd>Customer support on Uno softphone, 09:00–16:00 weekdays</dd>
+        <dt>Network</dt><dd>1 ISP + 4G backup · 1 gateway · HP ProCurve 48 + 24 · 4 × Meru AP301, 802.11b/g · WPA/TKIP staff, open guest · VPN · FollowMe printing</dd>
+      </dl>
+
+      <h2>Six weaknesses</h2>
+      <div class="tw"><table><thead><tr><th>#</th><th>Weakness</th><th>Fix</th></tr></thead><tbody>
+        <tr><td>W1</td><td>One gateway, no failover device</td><td>Firewall with dual WAN; spare or HA pair</td></tr>
+        <tr><td>W2</td><td>One flat network</td><td>Six VLANs, firewall between zones</td></tr>
+        <tr><td>W3</td><td>WPA/TKIP, shared password</td><td>WPA2/WPA3-Enterprise, 802.1X</td></tr>
+        <tr><td>W4</td><td>Open guest Wi-Fi, not isolated</td><td>Guest VLAN 40, vouchers, Internet only, rate limit</td></tr>
+        <tr><td>W5</td><td>No voice priority</td><td>DSCP 46 (EF), trusted, WMM voice queue</td></tr>
+        <tr><td>W6</td><td>Shared passwords every 6 months; unknown management</td><td>Per-user login; SSH/HTTPS; MGMT VLAN 99</td></tr>
+      </tbody></table></div>
+
+      <h2>VLANs</h2>
+      <div class="tw"><table><thead><tr><th>VLAN</th><th>Name</th><th>Subnet</th></tr></thead><tbody>
+        <tr><td>10</td><td>STAFF</td><td>10.20.10.0/24</td></tr>
+        <tr><td>20</td><td>FINANCE</td><td>10.20.20.0/26</td></tr>
+        <tr><td>30</td><td>PRINT</td><td>10.20.30.0/28</td></tr>
+        <tr><td>40</td><td>GUEST</td><td>172.16.40.0/24</td></tr>
+        <tr><td>50</td><td>AV-IOT</td><td>10.20.50.0/27</td></tr>
+        <tr><td>99</td><td>MGMT</td><td>10.20.99.0/27</td></tr>
+        <tr><td>999</td><td>BLACKHOLE</td><td>unused ports, native VLAN</td></tr>
+      </tbody></table></div>
+
+      <h2>ATT&amp;CK techniques you should be able to name</h2>
+      <p>T1046 service discovery · T1040 sniffing · T1557.002 ARP poisoning · T1557.003 DHCP spoofing ·
+      T1078 valid accounts · T1200 hardware additions · T1110 brute force · T1133 external remote services ·
+      T1021 remote services · T1498 network DoS · T1566 phishing</p>
+
+      <h2>The numbers</h2>
+      <div class="grid grid-3">
+        <div class="card stat"><span class="k">As documented</span><span class="v">72.5 % average · 2 devices cut everyone</span></div>
+        <div class="card stat"><span class="k">Redesign, 1 firewall</span><span class="v">85.0 % average · 1 device cuts everyone</span></div>
+        <div class="card stat"><span class="k">Redesign, HA pair</span><span class="v">95.5 % average · worst case 70 %</span></div>
+      </div>
+
+      <h2>Four lessons</h2>
+      <ol>
+        <li>Security is mostly logical topology.</li>
+        <li>Availability is part of security.</li>
+        <li>Read sources critically: the thesis gets WPA2 wrong.</li>
+        <li>Design within the budget; phasing is a security control.</li>
+      </ol>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

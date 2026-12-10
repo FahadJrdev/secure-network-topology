@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resilience evaluation · Nordic Green Energy network project</title>
+<meta name="description" content="Resilience evaluation: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="evaluation">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Resilience evaluation</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">09 · Results</p>
+      <h1>Resilience evaluation</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>To compare the old and new designs fairly, both are turned into a graph: boxes are devices and
+        lines are cables. A short Python program breaks one device at a time and counts how many of the
+        40 employees can still reach the servers they work on.</p>
+        <p>In the network as documented, two different devices could each cut off the entire office. In the
+        redesign only the firewall can, and with a second firewall no single failure does. On average, after
+        one random failure, 72.5 % of staff stay connected in the old network and 85 % (or 95.5 % with two
+        firewalls) in the new one.</p>
+      </section>
+
+      <div class="chapter">
+<h2 id="method-single-device-failure-analysis">Method: single-device failure analysis</h2>
+<p>To compare designs objectively, each network is modelled as a graph: devices are nodes and cables are edges. The script <code>analysis/resilience.py</code> (NetworkX) removes each infrastructure device in turn and counts the employees who can still reach the remote application servers, which are reached through the Internet. Three designs are compared:</p>
+<ul>
+<li><strong>As documented</strong>: the reconstructed 2013 network (Figure 1), with the 4G backup counted as working.</li>
+<li><strong>Proposed, one firewall</strong>: Figure 2 without the optional second firewall.</li>
+<li><strong>Proposed, firewall HA pair</strong>: Figure 2 with the second firewall.</li>
+</ul>
+<p>The user split (12 customer support, 8 finance and IT, 20 on Wi-Fi) is ASSUMED, as explained in <a href="company.html">Chapter 3</a>. The results are reproducible with <code>python analysis/resilience.py</code>.</p>
+<h2 id="results">Results</h2>
+<figure class="fig">
+<img src="figures/fig-resilience.svg" alt="Figure 3. Share of employees who still reach the servers after each single device fails. GW/FW1 is the gateway in the as-documented network and the (first) firewall in the redesign." />
+<figcaption aria-hidden="true">Figure 3. Share of employees who still reach the servers after each single device fails. GW/FW1 is the gateway in the as-documented network and the (first) firewall in the redesign.</figcaption>
+</figure>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Measure</th>
+<th>As documented</th>
+<th>Proposed, one firewall</th>
+<th>Proposed, HA pair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Infrastructure devices</td>
+<td>10</td>
+<td>10</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Links</td>
+<td>18</td>
+<td>20</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Devices whose failure cuts off <strong>everyone</strong></td>
+<td>2 (gateway, SW-48)</td>
+<td>1 (firewall)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Devices whose failure cuts off <strong>anyone</strong></td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Worst single failure</td>
+<td>0 % of staff connected</td>
+<td>0 %</td>
+<td>70 %</td>
+</tr>
+<tr>
+<td>Average share connected after one failure</td>
+<td>72.5 %</td>
+<td>85.0 %</td>
+<td>95.5 %</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="interpretation">Interpretation</h2>
+<ul>
+<li><strong>The 48-port switch was as dangerous as the gateway.</strong> Because everything passes through it in the daisy chain, losing SW-48 cut off all 40 employees. The thesis does not mention this. It is a direct result of how two switches are usually wired in a small IT room, and it shows why the analysis is worth doing.</li>
+<li><strong>The redesign removes switch failures as a whole-office risk.</strong> With LACP and dual uplinks, losing either core switch costs at most the 8 wired users plugged directly into it (80 % stay connected).</li>
+<li><strong>The firewall is the remaining single point of failure.</strong> The cost-effective option is a cold spare with a saved configuration; the HA pair is justified only if an outage of an hour or two during opening hours is unacceptable.</li>
+<li><strong>The customer-support switch is still a single device</strong> for the 12 users plugged into it (70 % stay connected). Splitting those desks across two small switches, or keeping a pre-configured spare, closes this gap cheaply.</li>
+<li><strong>The ISP line was already covered</strong> by the 4G backup in every design. The redesign makes the failover automatic rather than manual.</li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The wiring and user split are assumptions; the conclusions about the gateway and the firewall do not depend on them, but the exact percentages do.</li>
+<li>The model treats each device as working or failed. It does not model partial failures, capacity during failover (the 4G link is slower), or Wi-Fi coverage overlap in detail.</li>
+<li>Security controls are evaluated by reasoning and by the test plan below, not by measurement on the real network, which this project deliberately did not touch.</li>
+</ul>
+<h2 id="verification-test-plan">Verification test plan</h2>
+<p>These tests are run in the Packet Tracer lab (<a href="lab.html">Appendix A</a>) and would be repeated on site after each phase.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 46%" />
+<col style="width: 46%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1</td>
+<td>Ping from STAFF to FINANCE</td>
+<td>Fails; denied flow appears in the firewall log</td>
+</tr>
+<tr>
+<td>V2</td>
+<td>Ping from GUEST to any 10.20.x.x address</td>
+<td>Fails</td>
+</tr>
+<tr>
+<td>V3</td>
+<td>Guest browses to an external website</td>
+<td>Works, within the bandwidth limit</td>
+</tr>
+<tr>
+<td>V4</td>
+<td>Connect a second DHCP server to a staff port</td>
+<td>Its offers are dropped; clients still get addresses from the firewall</td>
+</tr>
+<tr>
+<td>V5</td>
+<td>Send forged ARP replies from a staff PC</td>
+<td>Packets dropped by ARP inspection; the poisoning fails</td>
+</tr>
+<tr>
+<td>V6</td>
+<td>Plug a switch into an edge port</td>
+<td>Port shuts down (BPDU guard)</td>
+</tr>
+<tr>
+<td>V7</td>
+<td>Join NGE-Staff with a disabled account</td>
+<td>Authentication rejected</td>
+</tr>
+<tr>
+<td>V8</td>
+<td>Unplug the primary WAN cable during a call</td>
+<td>Traffic moves to 4G within the probe interval; the call may drop and reconnect</td>
+</tr>
+<tr>
+<td>V9</td>
+<td>Power off SW-48</td>
+<td>Customer support and the Wi-Fi in both halves stay online</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>Telnet to a switch; SSH from STAFF</td>
+<td>Both refused; SSH from MGMT works</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The report and downloads · Nordic Green Energy network project</title>
+<meta name="description" content="Download the report as PDF or Word, and see how it is organised.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="report">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">The report and downloads</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">01 · Orientation</p>
+      <h1>The report and downloads</h1>
+      <p class="lede">The full report is available as PDF and Word. Its chapters are also the pages of this
+      site, rendered from the same source file, so what you read here is word for word what you submit.</p>
+      
+<div class="dl">
+  <a href="downloads/Nordic-Green-Energy-Network-Security-Project.pdf"><span class="k">PDF</span><span class="v">Full report, 22 pages</span></a>
+  <a href="downloads/Nordic-Green-Energy-Network-Security-Project.docx"><span class="k">Word (.docx)</span><span class="v">Editable report</span></a>
+  <a href="https://github.com/FahadJrdev/secure-network-topology"><span class="k">Source</span><span class="v">Report Markdown, diagrams, Python analysis</span></a>
+</div>
+
+
+      <section class="plain">
+        <p class="plain-label">In plain words: how the report is organised</p>
+        <p>The report follows the order a security assessment follows in practice: understand the
+        environment, find the weaknesses, model the threats, design the fix, plan the rollout, then prove the
+        fix helps. Two appendices hold the device configurations for the lab and for the real switches.</p>
+        <p>Throughout, two kinds of statement are kept apart. Facts about the company come from the thesis
+        and carry its page number. Anything the thesis does not say is marked <strong>ASSUMED</strong>, with
+        the reason. That separation is what makes the work defensible.</p>
+      </section>
+
+      <h2>Chapters</h2>
+      <div class="tw"><table><thead><tr><th>#</th><th>Chapter</th></tr></thead><tbody><tr><td>1</td><td><a href="index.html">Introduction</a></td></tr><tr><td>2</td><td><a href="background.html">Background: how companies build their networks</a></td></tr><tr><td>3</td><td><a href="company.html">The company and its network as documented</a></td></tr><tr><td>4</td><td><a href="assessment.html">Security assessment</a></td></tr><tr><td>5</td><td><a href="threats.html">Threat model</a></td></tr><tr><td>6</td><td><a href="redesign.html">Secure redesign</a></td></tr><tr><td>7</td><td><a href="plan.html">Implementation plan</a></td></tr><tr><td>8</td><td><a href="evaluation.html">Evaluation</a></td></tr><tr><td>9</td><td><a href="conclusion.html">Conclusion</a></td></tr>
+        <tr><td>A, B</td><td><a href="lab.html">Appendices: lab and production configurations</a></td></tr>
+      </tbody></table></div>
+
+      <h2>Reproduce everything</h2>
+      <pre><code>git clone https://github.com/FahadJrdev/secure-network-topology
+cd secure-network-topology
+pip install pypandoc_binary python-docx networkx matplotlib
+python analysis/resilience.py      # failure analysis and Figure 3
+python tools/build_docs.py         # DOCX and PDF (PDF needs Microsoft Word)
+python tools/build_site.py         # this website</code></pre>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+{
+  "as_documented": {
+    "design": "as_documented",
+    "devices": 10,
+    "links": 18,
+    "total_users": 40,
+    "articulation_points": [
+      "GW",
+      "SW-24",
+      "SW-48"
+    ],
+    "devices_whose_failure_cuts_users": [
+      {
+        "device": "CS-SW",
+        "users_cut_off": 12
+      },
+      {
+        "device": "GW",
+        "users_cut_off": 40
+      },
+      {
+        "device": "SW-24",
+        "users_cut_off": 18
+      },
+      {
+        "device": "SW-48",
+        "users_cut_off": 40
+      }
+    ],
+    "failures": [
+      {
+        "device": "4G",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP1",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP2",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP3",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP4",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "CS-SW",
+        "users_served": 28,
+        "percent": 70.0
+      },
+      {
+        "device": "GW",
+        "users_served": 0,
+        "percent": 0.0
+      },
+      {
+        "device": "ISP",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "SW-24",
+        "users_served": 22,
+        "percent": 55.0
+      },
+      {
+        "device": "SW-48",
+        "users_served": 0,
+        "percent": 0.0
+      }
+    ],
+    "worst_case": {
+      "device": "GW",
+      "users_served": 0,
+      "percent": 0.0
+    },
+    "mean_percent_after_single_failure": 72.5
+  },
+  "proposed": {
+    "design": "proposed",
+    "devices": 10,
+    "links": 20,
+    "total_users": 40,
+    "articulation_points": [
+      "FW1",
+      "SW-24",
+      "SW-48"
+    ],
+    "devices_whose_failure_cuts_users": [
+      {
+        "device": "CS-SW",
+        "users_cut_off": 12
+      },
+      {
+        "device": "FW1",
+        "users_cut_off": 40
+      },
+      {
+        "device": "SW-48",
+        "users_cut_off": 8
+      }
+    ],
+    "failures": [
+      {
+        "device": "4G",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP1",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP2",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP3",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP4",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "CS-SW",
+        "users_served": 28,
+        "percent": 70.0
+      },
+      {
+        "device": "FW1",
+        "users_served": 0,
+        "percent": 0.0
+      },
+      {
+        "device": "ISP",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "SW-24",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "SW-48",
+        "users_served": 32,
+        "percent": 80.0
+      }
+    ],
+    "worst_case": {
+      "device": "FW1",
+      "users_served": 0,
+      "percent": 0.0
+    },
+    "mean_percent_after_single_failure": 85.0
+  },
+  "proposed_ha": {
+    "design": "proposed_ha",
+    "devices": 11,
+    "links": 25,
+    "total_users": 40,
+    "articulation_points": [
+      "SW-24",
+      "SW-48"
+    ],
+    "devices_whose_failure_cuts_users": [
+      {
+        "device": "CS-SW",
+        "users_cut_off": 12
+      },
+      {
+        "device": "SW-48",
+        "users_cut_off": 8
+      }
+    ],
+    "failures": [
+      {
+        "device": "4G",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP1",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP2",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP3",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "AP4",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "CS-SW",
+        "users_served": 28,
+        "percent": 70.0
+      },
+      {
+        "device": "FW1",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "FW2",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "ISP",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "SW-24",
+        "users_served": 40,
+        "percent": 100.0
+      },
+      {
+        "device": "SW-48",
+        "users_served": 32,
+        "percent": 80.0
+      }
+    ],
+    "worst_case": {
+      "device": "CS-SW",
+      "users_served": 28,
+      "percent": 70.0
+    },
+    "mean_percent_after_single_failure": 95.5
+  }
+}

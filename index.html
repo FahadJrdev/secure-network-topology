@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here · Nordic Green Energy network project</title>
+<meta name="description" content="A cyber networking course project: security assessment and redesign of a real company network documented in a KTH thesis.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Start here</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">00 · Orientation</p>
+      <h1>A real company's network, assessed and redesigned.</h1>
+      <p class="lede">
+        This project takes the office network of <strong>Nordic Green Energy</strong>, a Stockholm
+        electricity retailer with about 40 staff, as documented in a public
+        <strong>KTH Royal Institute of Technology</strong> thesis from 2013. It finds what was weak, models
+        how it could be attacked, designs a secure replacement, and measures the difference.
+      </p>
+
+      <figure class="fig">
+        <img src="figures/fig-proposed.svg" alt="Proposed secure topology of the Nordic Green Energy office">
+        <figcaption><span class="fig-n">The redesign</span>Firewall with automatic 4G failover, two core
+        switches joined by LACP, six VLANs, per-user Wi-Fi login and an isolated guest network. The network
+        as documented is on the <a href="company.html">company page</a>.</figcaption>
+      </figure>
+
+      <section class="plain">
+        <p class="plain-label">In plain words: what this project did</p>
+        <p>Picture a 40-person office. Customer-service staff take calls on their computers, everyone's
+        software runs on servers in another building, and there is Wi-Fi for staff and visitors. It all
+        works. A student documented exactly this network for her degree in 2013, and the university
+        published it.</p>
+        <p>This project reads that document the way a security consultant reads a new client's network.
+        It redraws the network, then asks what could go wrong. A visitor on the open guest Wi-Fi could see
+        staff computers. A former employee still knew the Wi-Fi password. A single box failing would stop
+        every phone call. The Wi-Fi encryption had been retired as unsafe.</p>
+        <p>Then it designs a fix that the company could actually afford: mostly configuration changes on the
+        equipment it already owned, with paid upgrades in later phases. Finally, a short Python program
+        breaks each device in turn, in both the old and new networks, and counts how many people stay
+        online. That turns "more resilient" into numbers.</p>
+        <p class="aside">Every page opens with a section like this one. Read those first, in order, and you
+        have the whole project in about fifteen minutes. The details are underneath.</p>
+      </section>
+
+      <div class="grid grid-3">
+        <div class="card stat"><span class="k">Company</span><span class="v">Switch Nordic Green AB, ~40 staff</span></div>
+        <div class="card stat"><span class="k">Source</span><span class="v">Magnusson, KTH, 2013</span></div>
+        <div class="card stat"><span class="k">Weaknesses found</span><span class="v">6 (W1–W6) + 3 exposures</span></div>
+        <div class="card stat"><span class="k">Threats mapped</span><span class="v">12, to MITRE ATT&amp;CK</span></div>
+        <div class="card stat"><span class="k">Staff connected after one failure</span><span class="v">72.5 % → 85.0 % (→ 95.5 % with HA)</span></div>
+        <div class="card stat"><span class="k">Whole-office single points of failure</span><span class="v">2 → 1 → 0</span></div>
+      </div>
+
+      <h2>Download the report</h2>
+      
+<div class="dl">
+  <a href="downloads/Nordic-Green-Energy-Network-Security-Project.pdf"><span class="k">PDF</span><span class="v">Full report, 22 pages</span></a>
+  <a href="downloads/Nordic-Green-Energy-Network-Security-Project.docx"><span class="k">Word (.docx)</span><span class="v">Editable report</span></a>
+  <a href="https://github.com/FahadJrdev/secure-network-topology"><span class="k">Source</span><span class="v">Report Markdown, diagrams, Python analysis</span></a>
+</div>
+
+
+      <h2>The project in one paragraph</h2>
+      <div class="chapter"><p>This project takes a real company network that is documented in a
+public university thesis and studies it from a security point of view.
+The source is Maria Magnusson’s bachelor’s thesis <em>LAN and WLAN
+planning, deployment, and evaluation</em> (KTH Royal Institute of
+Technology, 2013), written with Switch Nordic Green AB (Nordic Green
+Energy), a Stockholm energy retailer with about 40 employees. The thesis
+records the office network after the company moved in December 2012: one
+Internet provider with a 4G backup router, a single gateway, two HP
+ProCurve switches, four Meru AP301 access points running WPA/TKIP, an
+open guest Wi-Fi network, a VoIP softphone without traffic
+prioritisation, and one flat subnet.<</p><p>The project reconstructs that topology, separates what the thesis
+states from what had to be assumed, and identifies six weaknesses. It
+builds a threat model mapped to MITRE ATT&amp;CK, answers the security
+questions the company itself asked in the thesis, and proposes a secure
+redesign: six VLANs, a zone-based firewall with automatic 4G failover,
+802.1X Wi-Fi, an isolated guest network with vouchers, Layer 2
+protections on the switches, and DSCP-based voice priority. It also
+gives a three-phase rollout that respects the cost limit that stopped
+the original Wi-Fi upgrade. A Python graph analysis of single-device
+failures shows the design’s effect. In the network as documented, two
+devices can each cut off all 40 employees. In the redesign, only the
+firewall can, and adding a second firewall leaves no single failure that
+disconnects everyone.<</p></div>
+
+      <h2>How to read this site</h2>
+      <ol>
+        <li><a href="background.html">02</a> and <a href="company.html">03</a>: how companies build networks, and the real network being studied.</li>
+        <li><a href="assessment.html">04</a> and <a href="threats.html">05</a>: what is wrong with it and how it could be attacked.</li>
+        <li><a href="redesign.html">06</a> to <a href="lab.html">08</a>: the secure redesign, the rollout plan and the device configurations.</li>
+        <li><a href="evaluation.html">09</a> and <a href="conclusion.html">10</a>: the measured results and the conclusions.</li>
+        <li><a href="qa.html">11</a> and <a href="cheatsheet.html">12</a>: practice questions for the presentation or viva, and a one-page summary.</li>
+      </ol>
+
+      <h2>Introduction</h2>
+      <div class="chapter"><h3 id="why-a-real-network">Why a real network</h3>
+<p>Most course projects in networking design an imaginary company. That makes it easy to pick tidy numbers, but it hides the hardest part of real security work: you inherit a network somebody else built, under constraints you did not choose, and you have to find its weaknesses before an attacker does. This project therefore starts from a real, published network and treats it the way a security consultant would treat a new client.</p>
+<h3 id="the-source">The source</h3>
+<p>The network is documented in a public bachelor’s thesis:</p>
+<blockquote>
+<p>M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>, B.Sc. thesis in Communication Systems, KTH Royal Institute of Technology, Stockholm, 14 February 2013. Examiner: Prof. Gerald Q. Maguire Jr. Industrial supervisor: Majid Jam, Switch Nordic Green AB. Report TRITA-ICT-EX-2013:27. Full text: DiVA, diva2:605737.</p>
+</blockquote>
+<p>The thesis was written inside the company and published openly by the university, which is what makes it usable here. Every fact about the company in this report is taken from it and cited by page. Where the thesis is silent (for example, exactly which switch port each access point uses), this report says <strong>ASSUMED</strong> and explains the choice.</p>
+<h3 id="scope-and-ethics">Scope and ethics</h3>
+<ul>
+<li>This is a <strong>desk study of a historical document</strong> (2012–2013). The company’s network has certainly changed since then. Nothing here is a claim about its current security.</li>
+<li>No system belonging to the company was scanned, probed or contacted. All analysis uses the published thesis and a model built from it.</li>
+<li>The diagrams are redrawn for this project. The thesis’s own figures are not copied; readers are referred to the original.</li>
+</ul>
+<h3 id="objectives">Objectives</h3>
+<ol type="1">
+<li>Reconstruct the company’s network topology as documented.</li>
+<li>Assess it against current security practice and identify concrete weaknesses.</li>
+<li>Build a threat model that maps each weakness to attacker techniques (MITRE ATT&amp;CK).</li>
+<li>Answer the security questions the company asked in the thesis.</li>
+<li>Propose a secure redesign with a VLAN and IP plan, firewall policy and device hardening.</li>
+<li>Measure the resilience of the old and new designs with a reproducible graph analysis.</li>
+<li>Give a phased, cost-aware implementation plan and a verification test plan.</li>
+</ol>
+</div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

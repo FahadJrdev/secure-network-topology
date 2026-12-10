@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q&amp;A: defend the project · Nordic Green Energy network project</title>
+<meta name="description" content="Practice questions and answers for presenting the network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="qa">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Q&amp;A: defend the project</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">11 · The viva</p>
+      <h1>Q&amp;A: defend the project</h1>
+      <p class="lede">Every answer opens with a <strong>bold one-sentence version</strong>. That is what you
+      say. The paragraphs beneath are for when they push. Turn on <strong>Quiz mode</strong> and answer out
+      loud before revealing.</p>
+
+      <section class="plain">
+        <p class="plain-label">In plain words: what is being tested</p>
+        <p>When an examiner asks about your project they are not checking that you remember it. They are
+        checking whether you <strong>understand why each choice was made</strong> and what would go wrong
+        otherwise.</p>
+        <h3>Three habits worth more than any single answer</h3>
+        <ul>
+          <li><strong>Say the short version, then stop.</strong> Let them ask the next thing.</li>
+          <li><strong>Give numbers.</strong> "72.5 % to 85 %" beats "more resilient".</li>
+          <li><strong>Volunteer the limits.</strong> Saying "the wiring is assumed, here is what depends on it"
+          makes everything else you say more credible.</li>
+        </ul>
+      </section>
+
+      <div class="qa-toolbar">
+        <input class="search" data-search type="search" placeholder="Filter questions…" aria-label="Filter questions">
+        <button class="btn" type="button" data-quiz>Quiz mode</button>
+        <button class="btn" type="button" data-reveal-all>Reveal all</button>
+        <span class="counter" data-counter></span>
+      </div>
+      <h2 data-qa-sec>Opening questions</h2>
+      <article class="qa" id="q01">
+        <div class="qa-head"><span class="qa-id">Q01</span>
+          <h3 class="qa-q">Tell me about your project.</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">I took a real company network documented in a public KTH thesis, the Stockholm office of Nordic Green Energy in 2013, assessed its security, mapped the threats to MITRE ATT&CK, and designed a phased secure redesign whose resilience I measured with a graph analysis.</p>
+          <p>Then stop and let them steer. If they want more: six weaknesses, twelve threats, six VLANs, and the headline number, the share of staff still connected after any single failure going from 72.5 % to 85 %, or 95.5 % with a second firewall.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">opening</span><span class="tag">summary</span></div>
+      </article>
+      <article class="qa" id="q02">
+        <div class="qa-head"><span class="qa-id">Q02</span>
+          <h3 class="qa-q">Why a real company instead of an invented one?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because real security work starts from a network someone else built, under constraints you did not choose, and an invented company lets you pick convenient facts.</p>
+          <p>The thesis gave me real constraints: 40 staff, a customer-service team on softphones, a limited budget that had already killed one Wi-Fi upgrade, and equipment I could not wish away. The design has to fit those.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">opening</span><span class="tag">motivation</span></div>
+      </article>
+      <article class="qa" id="q03">
+        <div class="qa-head"><span class="qa-id">Q03</span>
+          <h3 class="qa-q">Is it ethical to analyse a real company's network?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Yes, in this form: the source is a thesis the university published openly, it describes the network as it was in 2013, and I never contacted, scanned or tested anything belonging to the company.</p>
+          <p>I also state clearly that it is a desk study of a historical document and says nothing about the company's network today. I redrew the diagrams instead of copying the thesis's figures. Testing a live network would need the owner's written permission.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">ethics</span></div>
+      </article>
+      <article class="qa" id="q04">
+        <div class="qa-head"><span class="qa-id">Q04</span>
+          <h3 class="qa-q">How do you know the facts about the network are correct?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Every fact carries the thesis page number, and anything the thesis does not state is labelled ASSUMED with the reason.</p>
+          <p>The biggest assumptions are the exact wiring between devices and the split of the 40 staff between wired and wireless. I say which conclusions depend on them and which do not. The gateway being a single point of failure does not depend on any assumption.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">method</span><span class="tag">honesty</span></div>
+      </article>
+      <h2 data-qa-sec>Topology</h2>
+      <article class="qa" id="q05">
+        <div class="qa-head"><span class="qa-id">Q05</span>
+          <h3 class="qa-q">What was the topology of the original network?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Physically an extended star: devices to switches, switches to a gateway. Logically one flat network: a single subnet and broadcast domain shared by staff, finance, printers and guests.</p>
+          <p>The point I make is that the physical picture was fine. The weakness was in the logical topology, where nothing separated one group of devices from another.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q06">
+        <div class="qa-head"><span class="qa-id">Q06</span>
+          <h3 class="qa-q">Why a collapsed core instead of the three-layer hierarchical model?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because the office has about 40 people and two switches. Merging core and distribution into one pair of switches gives the same separation of roles without paying for a layer nobody needs.</p>
+          <p>Cisco's campus guidance describes access, distribution and core, and also the collapsed-core form for small sites. Three physical layers make sense when there are many buildings or wiring closets.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">design</span></div>
+      </article>
+      <article class="qa" id="q07">
+        <div class="qa-head"><span class="qa-id">Q07</span>
+          <h3 class="qa-q">Why did losing the 48-port switch cut off everybody in the old network?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because in the reconstructed layout the gateway connects to the 48-port switch and the 24-port switch hangs off it, so every path to the Internet passes through SW-48.</p>
+          <p>This depends on my wiring assumption, and I say so. If both switches had connected straight to the gateway, losing SW-48 would only cut off its own users. A daisy chain is the most common way two switches end up wired in a small IT room, which is why I modelled it.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">topology</span><span class="tag">analysis</span></div>
+      </article>
+      <h2 data-qa-sec>Security</h2>
+      <article class="qa" id="q08">
+        <div class="qa-head"><span class="qa-id">Q08</span>
+          <h3 class="qa-q">What exactly is wrong with WPA/TKIP?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">TKIP was a stop-gap from 2003 that was deprecated in IEEE 802.11-2012, has known attacks that allow packet decryption and injection (Beck and Tews, 2009), and prevents the faster 802.11n rates.</p>
+          <p>On top of the cipher, the network used a shared pre-shared key. Any WPA or WPA2 network with a shared key can be attacked offline from one captured handshake, and nobody can be removed without changing the key for everyone.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">wifi</span><span class="tag">high-frequency</span></div>
+      </article>
+      <article class="qa" id="q09">
+        <div class="qa-head"><span class="qa-id">Q09</span>
+          <h3 class="qa-q">The thesis says WPA2 uses a longer key. Is that right?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">No. WPA and WPA2 derive the same 256-bit key from the passphrase; the real difference is the cipher, AES-CCMP in WPA2 instead of TKIP built on RC4.</p>
+          <p>The thesis also says WPA2 removes the problem of short passphrases. It does not: a short WPA2 passphrase is just as open to an offline dictionary attack. I mention this to show I checked the source against the standards instead of copying it.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">wifi</span><span class="tag">critical-reading</span></div>
+      </article>
+      <article class="qa" id="q10">
+        <div class="qa-head"><span class="qa-id">Q10</span>
+          <h3 class="qa-q">Why not use MAC address filtering, as the company suggested?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because MAC addresses travel unencrypted in every frame, so an attacker can copy an allowed address in seconds. Filtering only adds work for the administrators.</p>
+          <p>I use 802.1X for anything that can do it, and MAC Authentication Bypass only for printers and projectors, which land in restricted VLANs where a spoofed address gains little.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">wifi</span><span class="tag">access-control</span></div>
+      </article>
+      <article class="qa" id="q11">
+        <div class="qa-head"><span class="qa-id">Q11</span>
+          <h3 class="qa-q">Why is an open guest Wi-Fi a problem if guests only browse the web?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Three reasons: nothing is encrypted over the air, guests were on the same flat network as staff, and guest traffic shared the same four 2.4 GHz access points as staff calls.</p>
+          <p>In the redesign guests are in VLAN 40 with a firewall rule that allows only the Internet, client isolation on the access points, a bandwidth limit, and time-limited voucher codes.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">wifi</span><span class="tag">segmentation</span></div>
+      </article>
+      <article class="qa" id="q12">
+        <div class="qa-head"><span class="qa-id">Q12</span>
+          <h3 class="qa-q">How does your design stop ARP poisoning?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Dynamic ARP inspection (called ARP protection on ProCurve) checks every ARP reply against the DHCP snooping table and drops replies that claim an address the sender was never given.</p>
+          <p>Segmentation also limits the damage: even if one VLAN were poisoned, the attacker would only see that VLAN, not finance or management.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">layer2</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q13">
+        <div class="qa-head"><span class="qa-id">Q13</span>
+          <h3 class="qa-q">What is VLAN hopping and how do you prevent it?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">It is getting traffic into a VLAN you are not in, either by pretending to be a switch to negotiate a trunk, or by double-tagging frames through the native VLAN.</p>
+          <p>Prevention: trunk negotiation is turned off (<code>switchport nonegotiate</code>), access ports are forced to access mode, trunks carry an explicit allowed-VLAN list, and the native VLAN is 999, which no device uses.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">layer2</span></div>
+      </article>
+      <article class="qa" id="q14">
+        <div class="qa-head"><span class="qa-id">Q14</span>
+          <h3 class="qa-q">You added VLANs. Don't calls drop when people roam, which the thesis warned about?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">No. Every staff device on Wi-Fi lands in VLAN 10 on every access point, so a softphone keeps its IP address while moving. Segmentation is between groups of people, not between access points.</p>
+          <p>This was the thesis's own requirement on page 7, and the design keeps it deliberately.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">voice</span></div>
+      </article>
+      <article class="qa" id="q15">
+        <div class="qa-head"><span class="qa-id">Q15</span>
+          <h3 class="qa-q">How do you prioritise a softphone when there is no voice VLAN?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Mark it at the source and trust the mark: a Windows Group Policy QoS rule sets DSCP 46 (Expedited Forwarding) on the softphone's traffic, switches and the firewall trust and prioritise it, and WMM gives it the voice queue on Wi-Fi.</p>
+          <p>A voice VLAN only helps with desk phones that sit on their own port. Here the phone is software on the PC, so the marking has to come from the PC.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">voice</span><span class="tag">qos</span></div>
+      </article>
+      <article class="qa" id="q16">
+        <div class="qa-head"><span class="qa-id">Q16</span>
+          <h3 class="qa-q">Why put guests on 172.16 instead of 10.20?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">So one firewall rule that blocks 10.0.0.0/8 blocks guests from every internal network at once, and so a guest address is obvious in a log.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">addressing</span></div>
+      </article>
+      <h2 data-qa-sec>Analysis and results</h2>
+      <article class="qa" id="q17">
+        <div class="qa-head"><span class="qa-id">Q17</span>
+          <h3 class="qa-q">Explain your resilience analysis.</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Each network is a graph of devices and cables. The program removes one device at a time and counts the employees who can still reach the remote servers.</p>
+          <p>Results: average share connected after one failure is 72.5 % for the original network, 85.0 % for the redesign with one firewall, and 95.5 % with a firewall pair. Devices whose loss cuts off everyone: two, then one, then none.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">analysis</span><span class="tag">core</span></div>
+      </article>
+      <article class="qa" id="q18">
+        <div class="qa-head"><span class="qa-id">Q18</span>
+          <h3 class="qa-q">What are the limitations of that analysis?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">It depends on my wiring and staff-split assumptions, it treats devices as simply up or down, and it ignores capacity, so it does not show that the 4G backup is slower.</p>
+          <p>The qualitative conclusions, that the gateway or firewall is the critical device and that dual uplinks remove the switch risk, hold under any reasonable wiring. The exact percentages do not.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">analysis</span><span class="tag">honesty</span></div>
+      </article>
+      <article class="qa" id="q19">
+        <div class="qa-head"><span class="qa-id">Q19</span>
+          <h3 class="qa-q">Why not simply recommend a second firewall from the start?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Because the company had already rejected an upgrade on cost, and a design it cannot afford protects nothing. A cold spare with a saved configuration covers most of the risk for far less.</p>
+          <p>The HA pair is in phase 2 as an option, justified only if an outage of an hour or two during opening hours is unacceptable.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">design</span><span class="tag">cost</span></div>
+      </article>
+      <article class="qa" id="q20">
+        <div class="qa-head"><span class="qa-id">Q20</span>
+          <h3 class="qa-q">With zero budget, what would you do first?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Phase 0: switch staff Wi-Fi to WPA2 with AES, move guests to their own VLAN with Internet-only rules, shut unused ports, move switch management to SSH and HTTPS, and back up every configuration.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">plan</span></div>
+      </article>
+      <article class="qa" id="q21">
+        <div class="qa-head"><span class="qa-id">Q21</span>
+          <h3 class="qa-q">What did you actually test?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">The graph analysis was run and its numbers are real. The security controls are specified with a ten-step test plan for the Packet Tracer lab; I did not and would not test the company's real network.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">method</span><span class="tag">honesty</span></div>
+      </article>
+      <h2 data-qa-sec>Hard questions</h2>
+      <article class="qa" id="q22">
+        <div class="qa-head"><span class="qa-id">Q22</span>
+          <h3 class="qa-q">Isn't a 2013 network too old to matter?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">No. Flat networks, shared Wi-Fi passwords and open guest networks are still common in small offices, and every control in the redesign is current practice.</p>
+          <p>The age is also what makes the study ethical: it is a historical document, not a live target.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">hard</span></div>
+      </article>
+      <article class="qa" id="q23">
+        <div class="qa-head"><span class="qa-id">Q23</span>
+          <h3 class="qa-q">How did you choose the ATT&CK techniques?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">For each weakness I asked what an attacker would do with it, then found the matching technique, for example ARP cache poisoning T1557.002, DHCP spoofing T1557.003, hardware additions T1200.</p>
+          <p>One row, the gateway failing, is deliberately marked as not an attack. Availability is part of security, but I did not want to force it into an attacker catalogue.</p>
+        </div>
+        <div class="qa-tags"><span class="tag">threats</span><span class="tag">hard</span></div>
+      </article>
+      <article class="qa" id="q24">
+        <div class="qa-head"><span class="qa-id">Q24</span>
+          <h3 class="qa-q">What would you do with more time?</h3>
+          <input class="qa-done" type="checkbox" aria-label="Mark reviewed"></div>
+        <div class="qa-body">
+          <p class="qa-short">Rebuild the lab with real ArubaOS-Switch images in GNS3 or EVE-NG, model Wi-Fi coverage from the floor plan, and add link capacities to the graph to simulate failover under load.</p>
+          
+        </div>
+        <div class="qa-tags"><span class="tag">future</span></div>
+      </article>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

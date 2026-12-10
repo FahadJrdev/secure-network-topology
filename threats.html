@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat model and ATT&amp;CK · Nordic Green Energy network project</title>
+<meta name="description" content="Threat model and ATT&amp;CK: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="threats">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Threat model and ATT&amp;CK</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">05 · Security</p>
+      <h1>Threat model and ATT&CK</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>A threat model asks three questions: what is worth protecting, who might attack it, and how. For
+        this company the most valuable thing was not a database, it was <strong>being able to answer the
+        phone</strong> during opening hours, plus the finance PCs and staff passwords.</p>
+        <p>Each threat is mapped to a technique in MITRE ATT&amp;CK, the public catalogue of how real
+        attackers operate. That turns a vague "the Wi-Fi is insecure" into a specific, checkable statement
+        such as "an attacker can poison ARP caches (T1557.002) because the network is flat".</p>
+      </section>
+
+      <div class="chapter">
+<h2 id="assets-and-attackers">Assets and attackers</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer support calls (VoIP)</td>
+<td>Core business function; availability during opening hours</td>
+</tr>
+<tr>
+<td>Access to the remote application servers</td>
+<td>All departments’ work depends on it</td>
+</tr>
+<tr>
+<td>Finance (Ekonomi, Reskontra) PCs</td>
+<td>Billing and payment data</td>
+</tr>
+<tr>
+<td>Employee credentials</td>
+<td>Unlock the VPN and the remote applications</td>
+</tr>
+<tr>
+<td>Network devices</td>
+<td>Whoever controls them controls all traffic</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Attacker</th>
+<th>Realistic capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opportunist within Wi-Fi range</td>
+<td>Joins the open guest network, captures handshakes</td>
+</tr>
+<tr>
+<td>Visitor in the office</td>
+<td>Plugs a laptop or small device into a floor jack</td>
+</tr>
+<tr>
+<td>Former employee</td>
+<td>Knows the shared Wi-Fi password</td>
+</tr>
+<tr>
+<td>Remote attacker</td>
+<td>Phishes credentials, guesses VPN passwords</td>
+</tr>
+<tr>
+<td>Malware on one staff PC</td>
+<td>Moves laterally across the flat network</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="threats-mapped-to-attck">Threats mapped to ATT&amp;CK</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 27%" />
+<col style="width: 13%" />
+<col style="width: 22%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Threat</th>
+<th>Weakness</th>
+<th>MITRE ATT&amp;CK technique</th>
+<th>Control in the redesign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Guest or car-park attacker scans the internal network</td>
+<td>W2, W4</td>
+<td>T1046 Network Service Discovery</td>
+<td>Guest VLAN with Internet-only firewall policy; AP client isolation</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Eavesdropping on open guest Wi-Fi or a TKIP network</td>
+<td>W3, W4</td>
+<td>T1040 Network Sniffing</td>
+<td>WPA2/WPA3-Enterprise for staff; guest SSID with WPA2 or captive portal over HTTPS</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>ARP poisoning to intercept traffic</td>
+<td>W2</td>
+<td>T1557.002 ARP Cache Poisoning</td>
+<td>Dynamic ARP inspection; segmentation</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Rogue DHCP server redirects users</td>
+<td>W2</td>
+<td>T1557.003 DHCP Spoofing</td>
+<td>DHCP snooping, trusted uplinks only</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Ex-employee joins with the shared password</td>
+<td>W3, W6</td>
+<td>T1078 Valid Accounts</td>
+<td>802.1X with per-user accounts, disabled on departure</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Rogue device in a floor jack</td>
+<td>Exposure</td>
+<td>T1200 Hardware Additions</td>
+<td>802.1X / MAB on wired ports; unused ports shut in a black-hole VLAN; BPDU guard</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Password guessing on the VPN</td>
+<td>Exposure</td>
+<td>T1110 Brute Force; T1133 External Remote Services</td>
+<td>MFA, account lockout, geo-restriction</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Lateral movement from a staff PC to finance</td>
+<td>W2</td>
+<td>T1021 Remote Services</td>
+<td>Separate finance VLAN; firewall denies staff-to-finance</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>Traffic flood degrades calls</td>
+<td>W5</td>
+<td>T1498 Network Denial of Service (internal)</td>
+<td>QoS with voice priority; per-port storm control; guest rate limit</td>
+</tr>
+<tr>
+<td>T10</td>
+<td>Sniffing management passwords (Telnet/HTTP)</td>
+<td>W6</td>
+<td>T1040 Network Sniffing</td>
+<td>SSH and HTTPS only; management VLAN; authorised-manager lists</td>
+</tr>
+<tr>
+<td>T11</td>
+<td>Phishing leads to malware download</td>
+<td>—</td>
+<td>T1566 Phishing</td>
+<td>DNS filtering and IPS on the firewall; endpoint protection (out of scope)</td>
+</tr>
+<tr>
+<td>T12</td>
+<td>Gateway failure during opening hours</td>
+<td>W1</td>
+<td>Not an attack (availability)</td>
+<td>Dual WAN with automatic failover; optional firewall HA pair</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

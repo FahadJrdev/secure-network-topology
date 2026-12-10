@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordic Green Energy, as documented · Nordic Green Energy network project</title>
+<meta name="description" content="Nordic Green Energy, as documented: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="company">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Nordic Green Energy, as documented</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">03 · The company</p>
+      <h1>Nordic Green Energy, as documented</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>Nordic Green Energy was an electricity retailer in Stockholm with about 40 staff. Its customer
+        service team took calls over a softphone on their PCs, and everyone's work ran on servers somewhere
+        else, reached over the Internet. In December 2012 the company moved office, and a KTH student wrote
+        up the network as part of her bachelor's thesis.</p>
+        <p>That thesis is the only source for this page. Everything stated as fact carries the thesis page
+        number. Where the thesis does not say something, such as which switch each access point is plugged
+        into, the page says <strong>ASSUMED</strong>. The drawing below is a reconstruction, not a copy.</p>
+      </section>
+
+      <div class="chapter">
+<h2 id="the-company">The company</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value (thesis page)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Company</td>
+<td>Switch Nordic Green AB, trading as Nordic Green Energy (title page)</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>Energy (electricity) retailer (abstract)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>About 40 employees (abstract)</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Stockholm office; one department in Finland that may later move (abstract, p. 2)</td>
+</tr>
+<tr>
+<td>Critical function</td>
+<td>In-house customer service using VoIP; downtime must be minimal 09:00–16:00 on weekdays (p. 1)</td>
+</tr>
+<tr>
+<td>Applications</td>
+<td>“A lot of the work, by all departments, is done by programs running on remote servers” (abstract)</td>
+</tr>
+<tr>
+<td>Network work</td>
+<td>Office move during the first weekend of December 2012 (p. 10); network help from the IT firm CAG (p. 13)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="documented-network-facts">Documented network facts</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 66%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Element</th>
+<th>What the thesis records</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet</td>
+<td>One ISP agreement; a 4G router in the new office as backup if the fixed line fails</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>Described generically as router + firewall; model not stated</td>
+<td>3–4</td>
+</tr>
+<tr>
+<td>Switches</td>
+<td>HP ProCurve, 24-port and 48-port; the IT room houses two switches</td>
+<td>12–13</td>
+</tr>
+<tr>
+<td>Cabling</td>
+<td>Cat5 laid from the IT room to customer support; later cabling to floor jacks</td>
+<td>13–14</td>
+</tr>
+<tr>
+<td>Conference rooms</td>
+<td>A small switch under each table once floor cabling is done</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Wireless</td>
+<td>Meru Networks; four Meru AP301 access points on the ceiling</td>
+<td>10, 13</td>
+</tr>
+<tr>
+<td>Wi-Fi standard</td>
+<td>2.4 GHz, IEEE 802.11b/g, unchanged after the move</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Wi-Fi security</td>
+<td>Staff WLAN WPA/TKIP; guest WLAN open</td>
+<td>11, 14</td>
+</tr>
+<tr>
+<td>Wi-Fi problems</td>
+<td>Users disconnected when many share one AP; login failures fixed by AP firmware upgrade</td>
+<td>1, 11</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>Uno softphone (“Uno Mjuk”) on PCs; voice traffic not prioritised over data</td>
+<td>1, 5</td>
+</tr>
+<tr>
+<td>Addressing</td>
+<td>Wi-Fi users should stay in one subnet so calls survive roaming</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Remote access</td>
+<td>Employees with a VPN on their laptop can reach the system remotely</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Printing</td>
+<td>Ringdale FollowMe print with employee access cards</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Passwords</td>
+<td>Staff and guest Wi-Fi passwords changed manually every six months</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Upgrade decision</td>
+<td>Upgrading APs to 802.11n rejected: almost as expensive as wiring the LAN</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Future work</td>
+<td>Monitor WLAN traffic; separate and rate-limit the open guest WLAN</td>
+<td>15</td>
+</tr>
+</tbody>
+</table></div>
+<p>The floor plan (thesis Figure 3, p. 13) shows the departments: Customer Support, Reskontra/Backoffice, Back Office, Elhandel (energy trading), System/IT, Ekonomi (finance), CRM Team/Marknad (marketing) and Försäljare (sales), plus the IT room, conference rooms with projectors and TV monitors, and the positions of LAN jacks and Wi-Fi access points.</p>
+<h2 id="reconstructed-topology">Reconstructed topology</h2>
+<figure class="fig">
+<img src="figures/fig-as-documented.svg" alt="Figure 1. As-documented topology of the Nordic Green Energy office (redrawn). Devices and facts come from Magnusson (2013). The exact port-to-port wiring is not given in the thesis and is drawn as a plausible layout (ASSUMED). Red labels W1–W6 mark the weaknesses analysed in <a href="assessment.html">Chapter 4</a>." />
+<figcaption aria-hidden="true">Figure 1. As-documented topology of the Nordic Green Energy office (redrawn). Devices and facts come from Magnusson (2013). The exact port-to-port wiring is not given in the thesis and is drawn as a plausible layout (ASSUMED). Red labels W1–W6 mark the weaknesses analysed in <a href="assessment.html">Chapter 4</a>.</figcaption>
+</figure>
+<p><strong>Assumptions made to draw it</strong> (ASSUMED):</p>
+<ul>
+<li>The gateway connects to the 48-port switch, which connects to the 24-port switch (a daisy chain is the most common layout for two switches in a small IT room).</li>
+<li>Two access points are cabled to each switch, and the finance and System/IT wired PCs are on the 24-port switch.</li>
+<li>For the analysis, the 40 employees are split as 12 in customer support (wired), 8 in finance and IT (wired) and 20 on Wi-Fi (10 in each half of the office). The thesis gives only the total.</li>
+</ul>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

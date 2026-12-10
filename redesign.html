@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure redesign · Nordic Green Energy network project</title>
+<meta name="description" content="Secure redesign: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="redesign">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Secure redesign</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">06 · The redesign</p>
+      <h1>Secure redesign</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The redesign keeps the company's own switches, cables and, at first, its access points. What
+        changes is the logic on top. Devices are split into six groups (staff, finance, printers, guests,
+        conference-room equipment and management), and a firewall decides which groups may talk to each other.
+        People log in to Wi-Fi with their own account instead of a shared password. Guests get Internet and
+        nothing else.</p>
+        <p>Two details matter most. Staff Wi-Fi stays one network across all four access points, so a call
+        does not drop when someone walks between rooms, which the thesis asked for. And customer-support
+        calls are marked as voice and served first everywhere along the path.</p>
+      </section>
+
+      <div class="chapter">
+<h2 id="design-goals">Design goals</h2>
+<ol type="1">
+<li>Keep what works and fits the budget: the two HP ProCurve switches, the cabling, and (in phase 1) the four access points.</li>
+<li>Separate devices into zones by trust level and route every zone-to-zone flow through the firewall.</li>
+<li>Authenticate people, not passwords: per-user 802.1X on Wi-Fi and, where practical, on wired ports.</li>
+<li>Meet the thesis’s own requirements: one subnet for roaming Wi-Fi users and stable VoIP for customer support.</li>
+<li>Remove single points of failure where the cost is justified.</li>
+</ol>
+<h2 id="proposed-topology">Proposed topology</h2>
+<figure class="fig">
+<img src="figures/fig-proposed.svg" alt="Figure 2. Proposed secure topology (redrawn). A firewall with two WAN links replaces the generic gateway, the two existing switches become a collapsed core joined by an LACP bundle, the customer-support switch is uplinked to both, and access points alternate between switches so that each half of the office keeps Wi-Fi if one switch fails. A second firewall in an HA pair is optional." />
+<figcaption aria-hidden="true">Figure 2. Proposed secure topology (redrawn). A firewall with two WAN links replaces the generic gateway, the two existing switches become a collapsed core joined by an LACP bundle, the customer-support switch is uplinked to both, and access points alternate between switches so that each half of the office keeps Wi-Fi if one switch fails. A second firewall in an HA pair is optional.</figcaption>
+</figure>
+<p>Key changes compared with the network as documented:</p>
+<ul>
+<li><strong>Firewall (UTM) instead of a generic gateway.</strong> It performs routing between VLANs, stateful filtering, intrusion prevention, DNS filtering, the remote-access VPN with MFA, and a site-to-site IPsec tunnel to the remote application servers (ASSUMED: the servers’ location is not stated in the thesis, so a tunnel to the hosting provider or a TLS-only connection are both acceptable).</li>
+<li><strong>Dual WAN with automatic failover.</strong> The 4G router becomes the firewall’s second WAN interface. The firewall probes the primary line and switches to 4G within seconds, instead of someone moving a cable by hand.</li>
+<li><strong>Collapsed core.</strong> SW-48 and SW-24 are joined by an LACP bundle (two cables acting as one) and each connects to the firewall. Losing either cable or either switch no longer separates the office from the firewall.</li>
+<li><strong>Dual-homed customer-support switch.</strong> The most critical department is uplinked to both core switches. Spanning tree (or the LACP bundle) blocks the loop until a link fails.</li>
+<li><strong>Access points alternate between switches</strong> (AP1 and AP3 on SW-48, AP2 and AP4 on SW-24), so both halves of the office keep Wi-Fi coverage if one switch fails.</li>
+</ul>
+<h2 id="vlan-and-ip-addressing-plan">VLAN and IP addressing plan</h2>
+<p>The site uses 10.20.0.0/16 (any private range works). Subnet sizes are chosen for current headcount with room to double.</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 15%" />
+<col style="width: 19%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>VLAN</th>
+<th>Name</th>
+<th>Subnet</th>
+<th>Gateway</th>
+<th>Usable hosts</th>
+<th>Members</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>STAFF</td>
+<td>10.20.10.0/24</td>
+<td>10.20.10.1</td>
+<td>254</td>
+<td>Staff PCs and Wi-Fi devices (customer support, sales, marketing, back office, trading)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>FINANCE</td>
+<td>10.20.20.0/26</td>
+<td>10.20.20.1</td>
+<td>62</td>
+<td>Ekonomi and Reskontra PCs, wired and via 802.1X on Wi-Fi</td>
+</tr>
+<tr>
+<td>30</td>
+<td>PRINT</td>
+<td>10.20.30.0/28</td>
+<td>10.20.30.1</td>
+<td>14</td>
+<td>FollowMe printers and multifunction devices</td>
+</tr>
+<tr>
+<td>40</td>
+<td>GUEST</td>
+<td>172.16.40.0/24</td>
+<td>172.16.40.1</td>
+<td>254</td>
+<td>Guest Wi-Fi only, Internet access only</td>
+</tr>
+<tr>
+<td>50</td>
+<td>AV-IOT</td>
+<td>10.20.50.0/27</td>
+<td>10.20.50.1</td>
+<td>30</td>
+<td>Projectors, TV monitors, conference-room equipment</td>
+</tr>
+<tr>
+<td>99</td>
+<td>MGMT</td>
+<td>10.20.99.0/27</td>
+<td>10.20.99.1</td>
+<td>30</td>
+<td>Switch, AP and firewall management interfaces; RADIUS</td>
+</tr>
+<tr>
+<td>999</td>
+<td>BLACKHOLE</td>
+<td>none</td>
+<td>none</td>
+<td>0</td>
+<td>Unused ports and trunk native VLAN; nothing is ever routed</td>
+</tr>
+<tr>
+<td>—</td>
+<td>VPN pool</td>
+<td>10.20.200.0/26</td>
+<td>—</td>
+<td>62</td>
+<td>Remote-access VPN clients</td>
+</tr>
+</tbody>
+</table></div>
+<p>Management addresses (ASSUMED numbering): firewall 10.20.99.1, RADIUS 10.20.99.10, SW-48 10.20.99.11, SW-24 10.20.99.12, customer-support switch 10.20.99.13, AP1–AP4 10.20.99.21–24.</p>
+<p>The guest network uses a different private range (172.16.x.x) on purpose. A rule that blocks 10.0.0.0/8 then blocks guests from every internal subnet at once, and a guest address in a log entry is recognisable at a glance.</p>
+<p><strong>The roaming requirement is still met.</strong> The thesis wanted Wi-Fi users in a single subnet so calls survive moving between access points (p. 7). In this design every staff device on Wi-Fi lands in VLAN 10 on every access point, so a softphone keeps its address while roaming. Segmentation happens <em>between</em> groups of users, not between access points.</p>
+<h2 id="wireless-design">Wireless design</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 29%" />
+<col style="width: 23%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th>SSID</th>
+<th>Security</th>
+<th>VLAN</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NGE-Staff</td>
+<td>WPA2-Enterprise (802.1X, AES-CCMP); WPA3-Enterprise when the APs support it</td>
+<td>10, or 20 for finance users (dynamic VLAN from RADIUS)</td>
+<td>Per-user login with the existing staff account; PEAP needs only a server certificate, EAP-TLS adds client certificates</td>
+</tr>
+<tr>
+<td>NGE-Guest</td>
+<td>Captive portal with time-limited vouchers, or WPA2-Personal with a rotating key</td>
+<td>40</td>
+<td>Client isolation on, bandwidth limit per client and in total, Internet only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Moving from TKIP to AES-CCMP is a configuration change if the AP firmware supports WPA2, which 802.11i-era enterprise access points generally do (verify on the Meru controller before changing). Phase 3 replaces the APs with 5 GHz-capable Wi-Fi 6 models and enables WPA3. This addresses the congestion that the 802.11b/g APs could not, but only when the budget allows. That is the same trade-off the company made in 2013 (p. 15).</p>
+<h2 id="firewall-zone-policy">Firewall zone policy</h2>
+<p>Default rule: <strong>deny</strong>. Only the flows below are allowed, and all denied flows between internal zones are logged.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>From \ To</th>
+<th>Internet</th>
+<th>STAFF</th>
+<th>FINANCE</th>
+<th>PRINT</th>
+<th>AV-IOT</th>
+<th>MGMT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STAFF</td>
+<td>Allow (web, VPN to servers, softphone)</td>
+<td>—</td>
+<td>Deny</td>
+<td>Allow print ports</td>
+<td>Allow casting</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>FINANCE</td>
+<td>Allow</td>
+<td>Deny</td>
+<td>—</td>
+<td>Allow print ports</td>
+<td>Allow casting</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>PRINT</td>
+<td>Updates only</td>
+<td>Deny (replies only)</td>
+<td>Deny</td>
+<td>—</td>
+<td>Deny</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>GUEST</td>
+<td>Allow web and DNS, rate-limited</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>AV-IOT</td>
+<td>Updates only</td>
+<td>Deny (replies only)</td>
+<td>Deny</td>
+<td>Deny</td>
+<td>—</td>
+<td>Deny</td>
+</tr>
+<tr>
+<td>MGMT</td>
+<td>Updates, NTP</td>
+<td>Allow (admin)</td>
+<td>Allow (admin)</td>
+<td>Allow (admin)</td>
+<td>Allow (admin)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>VPN users</td>
+<td>—</td>
+<td>Allow by group</td>
+<td>Allow finance group only</td>
+<td>Allow</td>
+<td>Deny</td>
+<td>Admins with MFA only</td>
+</tr>
+</tbody>
+</table></div>
+<p>“Replies only” means the firewall’s stateful tracking lets answers to permitted connections return, while the device itself cannot start a connection into that zone.</p>
+<h2 id="switch-hardening-layer-2">Switch hardening (Layer 2)</h2>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 38%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it stops</th>
+<th>Threat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCP snooping; only uplinks trusted</td>
+<td>Rogue DHCP servers</td>
+<td>T4</td>
+</tr>
+<tr>
+<td>Dynamic ARP inspection (ProCurve: ARP protection)</td>
+<td>ARP poisoning</td>
+<td>T3</td>
+</tr>
+<tr>
+<td>802.1X on user ports, MAB for printers and AV</td>
+<td>Unknown devices in floor jacks</td>
+<td>T6</td>
+</tr>
+<tr>
+<td>BPDU guard on edge ports</td>
+<td>Loops and rogue switches under tables</td>
+<td>T6, T9</td>
+</tr>
+<tr>
+<td>Unused ports disabled and placed in VLAN 999</td>
+<td>Live jacks nobody watches</td>
+<td>T6</td>
+</tr>
+<tr>
+<td>Trunks: allowed-VLAN list, native VLAN 999, no auto-negotiation</td>
+<td>VLAN hopping</td>
+<td>T1</td>
+</tr>
+<tr>
+<td>Storm control on access ports</td>
+<td>Broadcast floods</td>
+<td>T9</td>
+</tr>
+<tr>
+<td>SSH and HTTPS only, management only from VLAN 99, authorised-manager list</td>
+<td>Credential sniffing, takeover</td>
+<td>T10</td>
+</tr>
+<tr>
+<td>Central logging (syslog) and NTP</td>
+<td>Lost evidence; wrong timestamps</td>
+<td>All</td>
+</tr>
+</tbody>
+</table></div>
+<p>The production switches are HP ProCurve, and <a href="lab.html">Appendix B</a> gives the matching ProCurve commands. Older ProCurve models do not all support every feature, so check the model’s feature list. <a href="lab.html">Appendix A</a> gives the same design in Cisco IOS syntax for the course lab in Packet Tracer.</p>
+<h2 id="voice-quality">Voice quality</h2>
+<p>The Uno softphone runs on the PCs (p. 5), so a separate voice VLAN for desk phones does not apply. Instead:</p>
+<ol type="1">
+<li><strong>Mark</strong> softphone traffic at the source: a Windows Group Policy QoS rule sets DSCP 46 (Expedited Forwarding, RFC 3246 [14]) on the softphone application’s traffic.</li>
+<li><strong>Trust</strong> DSCP on the switch ports and the firewall, and serve EF first (RFC 4594 [15]).</li>
+<li><strong>Wi-Fi</strong>: WMM maps DSCP 46 to the voice access category, which gets priority over the air.</li>
+<li><strong>Protect the uplink</strong>: rate-limit the guest VLAN and give EF priority on the WAN interfaces, including the 4G link.</li>
+</ol>
+<h2 id="answering-the-companys-own-questions">Answering the company’s own questions</h2>
+<p>The thesis lists questions the company raised (p. 9). The redesign answers them:</p>
+<div class="tw"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Company’s question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do we need MAC address filtering?</td>
+<td>No. MAC addresses are visible in every frame and easy to copy, so filtering gives a false sense of security. Use 802.1X, and MAB only for devices that cannot do 802.1X (printers, projectors), placed in restricted VLANs.</td>
+</tr>
+<tr>
+<td>Do we need to buy a certificate?</td>
+<td>For PEAP, the RADIUS server needs a certificate that laptops trust. An internal certificate authority is enough; a public certificate is not needed. EAP-TLS also needs a certificate on every client.</td>
+</tr>
+<tr>
+<td>Should connecting require more than a network password?</td>
+<td>Yes: per-user credentials through 802.1X, so access can be withdrawn from one person without changing anyone else’s.</td>
+</tr>
+<tr>
+<td>Can the guest password change weekly, daily, or per visitor?</td>
+<td>Yes. A captive portal with vouchers gives every visitor a code that expires. This removes the six-monthly manual change and the shared secret that never really expires.</td>
+</tr>
+</tbody>
+</table></div>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

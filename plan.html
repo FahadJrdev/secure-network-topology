@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementation plan · Nordic Green Energy network project</title>
+<meta name="description" content="Implementation plan: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="plan">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Implementation plan</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">07 · The redesign</p>
+      <h1>Implementation plan</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>In 2013 the company cancelled a Wi-Fi upgrade because it cost about as much as rewiring the office.
+        A good security plan has to survive that kind of decision. So the work is split into phases, and
+        the first phase costs nothing: it is only configuration changes on equipment the company already had.</p>
+        <p>Most of the risk disappears in phases 0 and 1. Phases 2 and 3 buy resilience and speed, and can wait
+        for the budget.</p>
+      </section>
+
+      <div class="chapter">
+<p>The original Wi-Fi upgrade was cancelled because it cost about as much as rewiring (p. 15). The plan is therefore phased so that most of the risk is removed before any money is spent.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 50%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Work</th>
+<th>Cost</th>
+<th>Weaknesses addressed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0: configuration only</td>
+<td>Enable WPA2 with AES on the staff SSID; put guests in their own VLAN with Internet-only rules; disable unused switch ports; switch management to SSH and HTTPS; back up all configurations</td>
+<td>None (staff time)</td>
+<td>W3 (partly), W4, W6</td>
+</tr>
+<tr>
+<td>1: low cost</td>
+<td>Firewall/UTM with dual WAN (4G failover), VLANs 10–99, DHCP snooping and ARP protection, RADIUS (for example Windows NPS) and 802.1X on Wi-Fi, MFA on the VPN, DSCP marking for the softphone</td>
+<td>One firewall and licences</td>
+<td>W1 (partly), W2, W3, W5, W6</td>
+</tr>
+<tr>
+<td>2: resilience</td>
+<td>LACP between the core switches; second uplink for the customer-support switch; spare switch on the shelf; optional second firewall</td>
+<td>Cables and a spare; optional second firewall</td>
+<td>W1</td>
+</tr>
+<tr>
+<td>3: refresh</td>
+<td>Wi-Fi 6 access points with 5 GHz and WPA3; 802.1X on wired ports; Wi-Fi traffic monitoring (the thesis’s own future work)</td>
+<td>New APs</td>
+<td>W3 (fully), capacity</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each phase is scheduled outside 09:00–16:00 on weekdays, as in the original move (p. 10–12), with the old configuration saved so it can be restored quickly.</p>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

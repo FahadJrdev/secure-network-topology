@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conclusion and references · Nordic Green Energy network project</title>
+<meta name="description" content="Conclusion and references: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="conclusion">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Conclusion and references</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">10 · Results</p>
+      <h1>Conclusion and references</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The short version: a network that worked fine every day was one cable, one box or one leaked
+        password away from a bad day. Most of the fix was configuration, not money.</p>
+        <p>The four lessons at the end of this page are the ones worth saying out loud in a viva: security
+        is mostly logical topology, availability is part of security, sources must be read critically, and
+        a design has to fit the budget to protect anything.</p>
+      </section>
+
+      <div class="chapter">
+<p>The Nordic Green Energy thesis documents a network that was typical of a small company in 2013 and is still typical of many today. It had working connectivity and a sensible 4G backup, but it was one flat network with deprecated Wi-Fi security, an open guest network, no voice priority, and two devices whose failure would stop the whole office. None of this was visible from the company’s point of view, because the network worked.</p>
+<p>The redesign keeps the company’s existing switches, cabling and access points for as long as possible, answers the security questions the company itself asked, and removes most of the risk in two low-cost phases. The graph analysis shows the effect in numbers: the average share of staff still connected after any single failure rises from 72.5 % to 85 %, or 95.5 % with a second firewall.</p>
+<p>The broader lessons for a cyber-networking course:</p>
+<ol type="1">
+<li><strong>Security is mostly logical topology.</strong> The same cables can carry a flat network or six isolated zones.</li>
+<li><strong>Availability is part of security.</strong> For a call-centre business, a failed switch at 10:00 on a Monday is as serious as most attacks.</li>
+<li><strong>Read sources critically.</strong> Even a reviewed thesis contains a wrong statement about WPA2. Checking it against standards is part of the job.</li>
+<li><strong>Design within the budget.</strong> The most secure network nobody can afford protects nothing. Phasing is a security control.</li>
+</ol>
+<h2 id="future-work">Future work</h2>
+<ul>
+<li>Build the full lab in GNS3 or EVE-NG with real ArubaOS-Switch images to test the ProCurve configuration directly.</li>
+<li>Add Wi-Fi coverage and capacity modelling using the floor plan.</li>
+<li>Extend the graph model with link capacities to simulate 4G failover under load.</li>
+<li>Repeat the study on other published company networks, for example the UDLA thesis on the Akros network [16].</li>
+</ul>
+<h2 id="references">References</h2>
+<p>[1] M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>, B.Sc. thesis, KTH Royal Institute of Technology, 2013, TRITA-ICT-EX-2013:27. <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf" class="uri">https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf</a></p>
+<p>[2] Cisco Systems, <em>Campus LAN and Wireless LAN Solution Design Guide</em>, Cisco Validated Design. <a href="https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html" class="uri">https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html</a></p>
+<p>[3] Cisco Systems, <em>Enterprise Campus 3.0 Architecture: Overview and Framework</em>. <a href="https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/campover.html" class="uri">https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/campover.html</a></p>
+<p>[4] A. Andreyev, “Introducing data center fabric, the next-generation Facebook data center network,” Engineering at Meta, 2014. <a href="https://engineering.fb.com/2014/11/14/production-engineering/introducing-data-center-fabric-the-next-generation-facebook-data-center-network/" class="uri">https://engineering.fb.com/2014/11/14/production-engineering/introducing-data-center-fabric-the-next-generation-facebook-data-center-network/</a></p>
+<p>[5] A. Singh et al., “Jupiter Rising: A Decade of Clos Topologies and Centralized Control in Google’s Datacenter Network,” ACM SIGCOMM, 2015. <a href="https://research.google/pubs/pub43837/" class="uri">https://research.google/pubs/pub43837/</a></p>
+<p>[6] LinkedIn Engineering, “Project Altair: The Evolution of LinkedIn’s Data Center Network,” 2016. <a href="https://engineering.linkedin.com/blog/2016/03/project-altair--the-evolution-of-linkedins-data-center-network" class="uri">https://engineering.linkedin.com/blog/2016/03/project-altair--the-evolution-of-linkedins-data-center-network</a></p>
+<p>[7] Microsoft, “Hub-spoke network topology in Azure,” Azure Architecture Center. <a href="https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke" class="uri">https://learn.microsoft.com/azure/architecture/networking/architecture/hub-spoke</a></p>
+<p>[8] MITRE, <em>ATT&amp;CK Enterprise Matrix</em>. <a href="https://attack.mitre.org/" class="uri">https://attack.mitre.org/</a></p>
+<p>[9] IEEE, <em>IEEE 802.1X: Port-Based Network Access Control</em>.</p>
+<p>[10] NIST, SP 800-153, <em>Guidelines for Securing Wireless Local Area Networks (WLANs)</em>, 2012.</p>
+<p>[11] NIST, SP 800-41 Rev. 1, <em>Guidelines on Firewalls and Firewall Policy</em>, 2009.</p>
+<p>[12] M. Beck and E. Tews, “Practical attacks against WEP and WPA,” Proc. ACM WiSec, 2009.</p>
+<p>[13] Wi-Fi Alliance, <em>Wi-Fi CERTIFIED WPA3</em>. <a href="https://www.wi-fi.org/discover-wi-fi/security" class="uri">https://www.wi-fi.org/discover-wi-fi/security</a></p>
+<p>[14] B. Davie et al., RFC 3246, <em>An Expedited Forwarding PHB</em>, IETF, 2002.</p>
+<p>[15] J. Babiarz, K. Chan, F. Baker, RFC 4594, <em>Configuration Guidelines for DiffServ Service Classes</em>, IETF, 2006.</p>
+<p>[16] Universidad de las Américas, <em>Rediseño de la infraestructura de red de la empresa Akros</em>, thesis, 2014. <a href="https://dspace.udla.edu.ec/bitstream/33000/2646/8/UDLA-EC-TIRT-2014-02.pdf" class="uri">https://dspace.udla.edu.ec/bitstream/33000/2646/8/UDLA-EC-TIRT-2014-02.pdf</a></p>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

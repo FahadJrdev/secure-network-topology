@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security assessment · Nordic Green Energy network project</title>
+<meta name="description" content="Security assessment: Nordic Green Energy network security project.">
+<script>/* applied before first paint so the layout never jumps */
+try{var d=document.documentElement,s=localStorage,t=s.getItem("nge.theme");
+if(t==="dark"||t==="light")d.setAttribute("data-theme",t);
+if(s.getItem("nge.nav")==="collapsed")d.setAttribute("data-nav","collapsed");}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="assessment">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <button class="btn btn-icon" type="button" data-menu aria-expanded="false" aria-label="Open navigation">☰</button>
+  <span class="topbar-title">Security assessment</span>
+  <button class="btn" type="button" data-theme-toggle></button>
+</div>
+
+<div class="shell">
+  <aside class="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="col">
+
+      <p class="eyebrow">04 · Security</p>
+      <h1>Security assessment</h1>
+
+      <section class="plain">
+        <p class="plain-label">In plain words</p>
+        <p>The network worked, and that is exactly why its problems were invisible. Six things stand out.
+        The whole office relied on one gateway. Everyone, including visitors, was on one flat network. Staff
+        Wi-Fi used an encryption scheme that had already been retired. The guest Wi-Fi had no password at
+        all. Customer calls had no priority over downloads. And Wi-Fi passwords were shared by everyone and
+        changed twice a year.</p>
+        <p>Each weakness below is tied to a line in the thesis, then explained in terms of what an attacker
+        or an outage would actually do. One finding is about the thesis itself: it describes WPA2 wrongly,
+        and noticing that is part of the job.</p>
+      </section>
+
+      <div class="chapter">
+<p>Each weakness below is stated, then tied to evidence in the thesis, then explained in terms of what an attacker could do.</p>
+<h2 id="w1.-one-gateway-no-device-redundancy">W1. One gateway, no device redundancy</h2>
+<p><strong>Evidence.</strong> One generic gateway sits between the whole office and the Internet (p. 3–4). The 4G router protects against the <em>line</em> failing (p. 7), not against the gateway itself failing.</p>
+<p><strong>Impact.</strong> The gateway is a single point of failure. If it fails during opening hours, customer support cannot reach the remote application servers or make VoIP calls. The resilience analysis in <a href="evaluation.html">Chapter 8</a> confirms it: losing the gateway cuts off 40 of 40 employees.</p>
+<h2 id="w2.-one-flat-network">W2. One flat network</h2>
+<p><strong>Evidence.</strong> The thesis recommends that Wi-Fi users stay in one subnet so VoIP calls survive roaming (p. 7) and mentions no VLANs in the implementation. Staff PCs, finance PCs, printers, conference-room equipment and the guest Wi-Fi all share the same broadcast domain.</p>
+<p><strong>Impact.</strong> Anyone on the network, including a guest, can reach every other device directly. This enables network discovery and scanning, ARP cache poisoning to place the attacker in the middle of conversations, rogue DHCP servers, and easy lateral movement to the finance PCs. A flat network turns one compromised laptop into a compromised office.</p>
+<h2 id="w3.-staff-wi-fi-on-wpatkip-with-a-shared-password">W3. Staff Wi-Fi on WPA/TKIP with a shared password</h2>
+<p><strong>Evidence.</strong> “The security on the WLAN is WPA/TKIP” (p. 11, p. 14). The password is shared and rotated manually every six months (p. 9).</p>
+<p><strong>Impact.</strong></p>
+<ul>
+<li>TKIP was a stop-gap designed in 2003 to run on WEP-era hardware. It was <strong>deprecated in IEEE 802.11-2012</strong> and has known weaknesses that allow packet decryption and injection on a TKIP network (Beck and Tews, 2009 [12]).</li>
+<li>Any WPA/WPA2 network using a <strong>pre-shared key</strong> can be attacked offline: an attacker who captures one handshake can try passwords on their own hardware at high speed, without touching the network again.</li>
+<li>A shared password cannot be revoked for one person. Everyone who left the company in the last six months still knows it.</li>
+<li>TKIP also blocks the faster 802.11n rates, because 802.11n’s high-throughput rates require AES-CCMP. This is a likely contributor to the congestion problems the thesis reports.</li>
+</ul>
+<p><strong>Correction to the source.</strong> The thesis states that WPA2 “uses a longer key” and that it “eliminates the problem associated with short pass phrases” (p. 5, p. 8). Neither is accurate. WPA and WPA2 both derive the same 256-bit key from the passphrase. The real difference is the cipher: WPA2 replaces TKIP (built on RC4) with CCMP (built on AES). A short WPA2 passphrase is just as vulnerable to an offline dictionary attack as a WPA one. Spotting this is part of the assessment: security documentation can itself be wrong.</p>
+<h2 id="w4.-open-guest-wi-fi-on-the-company-network">W4. Open guest Wi-Fi on the company network</h2>
+<p><strong>Evidence.</strong> “The guest WLAN is open” (p. 14). The thesis’s own future-work section says it “could be vulnerable to security attacks” and should be separated and rate-limited (p. 15).</p>
+<p><strong>Impact.</strong> An open network has no encryption over the air, so every guest’s traffic can be read by anyone nearby. If the guest network is bridged into the same flat network (W2), a visitor or someone in the car park can reach internal devices. It also uses the same four 2.4 GHz access points as staff, so guest traffic competes directly with staff VoIP.</p>
+<h2 id="w5.-voice-traffic-is-not-prioritised">W5. Voice traffic is not prioritised</h2>
+<p><strong>Evidence.</strong> “The traffic associated with VoIP calls is not prioritised over other data traffic” (p. 1). The thesis sets a target of less than 5 % packet loss for voice (p. 7).</p>
+<p><strong>Impact.</strong> This is an availability weakness. A large download or a backup can degrade customer calls, and customer support is the company’s critical function. It also makes the network easier to disrupt deliberately: a single device flooding traffic degrades every call.</p>
+<h2 id="w6.-weak-authentication-and-management-practices">W6. Weak authentication and management practices</h2>
+<p><strong>Evidence.</strong> Shared passwords rotated every six months (p. 9). The company asked whether MAC filtering was needed (p. 9). The thesis does not describe how the switches and access points are managed.</p>
+<p><strong>Impact.</strong> Without per-user authentication there is no record of <em>who</em> connected, and no way to remove one person’s access. MAC filtering, which the company considered, does not help: MAC addresses are sent unencrypted in every frame and can be copied in seconds. Because the management plane is not described, this report treats it as unprotected by default and hardens it explicitly (<a href="redesign.html">Chapter 6</a>).</p>
+<h2 id="additional-exposures">Additional exposures</h2>
+<ul>
+<li><strong>Floor jacks and under-table switches</strong> in conference rooms (p. 13) are physical network ports that visitors can reach. Anything plugged in joins the flat network.</li>
+<li><strong>VPN for laptops</strong> (p. 11) is an Internet-facing login. Without multi-factor authentication it is a target for password guessing and credential reuse.</li>
+<li><strong>Printers and multifunction devices</strong> often run old firmware and store scanned documents. On a flat network they become a pivot point.</li>
+</ul>
+
+      </div>
+
+      <p class="src-note">
+        Company facts come from M. Magnusson, <em>LAN and WLAN planning, deployment, and evaluation</em>,
+        B.Sc. thesis, KTH Royal Institute of Technology, 2013 (TRITA-ICT-EX-2013:27),
+        <a href="https://www.diva-portal.org/smash/get/diva2:605737/FULLTEXT01.pdf">open access on DiVA</a>.
+        The diagrams, analysis and redesign are this project's own work. This is a desk study of a
+        2013 document; it says nothing about the company's network today.
+      </p>
+      <nav data-pagenav></nav>
+    </div>
+  </main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
